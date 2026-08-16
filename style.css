@@ -233,6 +233,13 @@ body {
   content: none;
 }
 
+/* work-list / room-cards は、どのページ(room-body / gated-content)に
+   置かれても絶対に「・」を出さないようにする保険ルール */
+ul.work-list li::before,
+ul.room-cards li::before {
+  content: none !important;
+}
+
 .room-body.content .notice-list li {
   font-size: 12.5px;
   color: var(--ink-soft);
