@@ -21,7 +21,10 @@ service cloud.firestore {
                     && (!('icon' in request.resource.data)
                         || request.resource.data.icon is string
                         && request.resource.data.icon.size() < 300000);
-      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions']);
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions', 'icon'])
+                    && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['icon'])
+                        || (request.resource.data.icon is string
+                            && request.resource.data.icon.size() < 300000));
       allow delete: if false;
     }
     match /notices/{noticeId} {
@@ -36,7 +39,7 @@ service cloud.firestore {
       allow create: if request.resource.data.url is string
                     && request.resource.data.url.size() < 300
                     && request.resource.data.comment is string
-                    && request.resource.data.comment.size() < 600
+                    && request.resource.data.comment.size() < 6000
                     && (request.resource.data.image == null
                         || (request.resource.data.image is string
                             && request.resource.data.image.size() < 900000));
